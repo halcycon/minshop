@@ -5,7 +5,7 @@ with **PayPal** checkout. Physical goods, inventory reservations, UK collection 
 postage defaults, and optional member access (entire store or selective products).
 
 **Fork of [ddyy/minshop](https://github.com/ddyy/minshop)** — same Cloudflare-native
-core, with lodge defaults in `src/store.config.ts` and PayPal as the default rail.
+core, with GBP/UK defaults in `src/store.config.ts` and PayPal as the default rail.
 Deploy **this** repo (`halcycon/members-store`).
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/halcycon/members-store)
@@ -35,7 +35,7 @@ npm run preview      # production mode (admin gate active)
 ```
 
 1. Complete `/admin/setup`.
-2. **Admin → Member access** — set mode to *Entire store*, create a code (≥ 12 characters).
+2. **Admin → Member access** — set mode to *Entire store*, create an access code.
 3. **Admin → Settings → Payments** — paste PayPal sandbox client id, secret, webhook id; set API URL to `https://api-m.sandbox.paypal.com`.
 4. Open `/login` with your code.
 

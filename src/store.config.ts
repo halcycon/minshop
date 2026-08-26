@@ -18,7 +18,7 @@ export const storeOverrides: DeepPartial<SiteConfig> = {
         name: 'United Kingdom',
         countries: ['GB'],
         rates: [
-          { label: 'Collect at meeting', pricing: { type: 'pickup', amountCents: 0 } },
+          { label: 'Collect in person', pricing: { type: 'pickup', amountCents: 0 } },
           { label: 'UK postage', amountCents: 395 },
         ],
         freeOverCents: null,

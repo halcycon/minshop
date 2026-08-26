@@ -1,5 +1,5 @@
 {
-	// members-store — lodge deployment (Workers Builds / one-click deploy).
+	// members-store deployment (Workers Builds / one-click deploy).
 	// Do not flatten prod D1/R2 on code updates — run db:migrate:remote instead.
 	// PayPal credentials live in Admin → Settings (vault), not here.
 	"$schema": "node_modules/wrangler/config-schema.json",
