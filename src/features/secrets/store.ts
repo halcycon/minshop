@@ -19,6 +19,7 @@ export type SecretName =
   | 'paypal_client_secret'
   | 'paypal_webhook_id'
   | 'opennode_api_key'
+  | 'sumup_api_key'
   | 'shippo_api_key'
   | 'resend_api_key'
   | 'turnstile_secret_key'
@@ -32,6 +33,7 @@ export const SECRET_NAMES: readonly SecretName[] = [
   'paypal_client_secret',
   'paypal_webhook_id',
   'opennode_api_key',
+  'sumup_api_key',
   'shippo_api_key',
   'resend_api_key',
   'turnstile_secret_key',

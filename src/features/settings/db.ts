@@ -48,12 +48,13 @@ export type SettingKey =
   | 'email_notify_to' // owner "new order" alert recipient; absent = store.config.ts notifyTo
   | 'turnstile_enabled' // '1' = bot challenge on (admin login + customer sign-in); absent = off
   | 'turnstile_site_key' // Turnstile public sitekey
-  | 'payment_provider' // 'stripe' | 'lightning' | 'opennode' | 'paypal' | 'demo'; absent = stripe
+  | 'payment_provider' // 'stripe' | 'lightning' | 'opennode' | 'paypal' | 'sumup' | 'demo'; absent = stripe
   | 'lightning_backend' // 'phoenixd' | 'lnbits'; absent = phoenixd
   | 'lnbits_url' // LNbits node URL (the invoice/read key is in the vault)
   | 'phoenixd_url' // phoenixd node URL (the password is in the vault)
   | 'opennode_api_url' // OpenNode API base override (testnet); absent = live default
   | 'paypal_api_url' // PayPal API base override (sandbox); absent = live default
+  | 'sumup_merchant_code' // SumUp merchant code (API key is in the vault)
   | 'member_access_mode' // 'off' | 'store' | 'selective'; absent = off
   | `enc:${string}`; // AES-GCM-encrypted secret (see features/secrets/store.ts), e.g. 'enc:stripe_secret_key'. Never loaded as plaintext into locals.
 
@@ -123,7 +124,7 @@ export interface StoreSettings {
   /** Turnstile public sitekey, or null. (The secret lives in the vault.) */
   turnstileSiteKey: string | null;
   /** Default payment rail (Settings → Payments). Default 'stripe'. */
-  paymentProvider: 'stripe' | 'lightning' | 'opennode' | 'paypal' | 'demo';
+  paymentProvider: 'stripe' | 'lightning' | 'opennode' | 'paypal' | 'sumup' | 'demo';
   /** Self-hosted Lightning node (when provider/rail is lightning). Default 'phoenixd'. */
   lightningBackend: 'phoenixd' | 'lnbits';
   /** Lightning node URLs, or null. (The key/password live in the vault.) */
@@ -133,6 +134,8 @@ export interface StoreSettings {
   opennodeApiUrl: string | null;
   /** PayPal API base override (sandbox), or null for the live default. */
   paypalApiUrl: string | null;
+  /** SumUp merchant code, or null. (The API key lives in the vault.) */
+  sumupMerchantCode: string | null;
   /** Members’ access: off | entire store | selected products/categories. Default off. */
   memberAccessMode: 'off' | 'store' | 'selective';
 }
@@ -227,6 +230,7 @@ export function parseStoreSettings(
       map.get('payment_provider') === 'lightning' ? 'lightning'
       : map.get('payment_provider') === 'opennode' ? 'opennode'
       : map.get('payment_provider') === 'paypal' ? 'paypal'
+      : map.get('payment_provider') === 'sumup' ? 'sumup'
       : map.get('payment_provider') === 'demo' ? 'demo'
       : 'stripe',
     lightningBackend: map.get('lightning_backend') === 'lnbits' ? 'lnbits' : 'phoenixd',
@@ -234,6 +238,7 @@ export function parseStoreSettings(
     phoenixdUrl: map.get('phoenixd_url') ?? null,
     opennodeApiUrl: map.get('opennode_api_url') ?? null,
     paypalApiUrl: map.get('paypal_api_url') ?? null,
+    sumupMerchantCode: map.get('sumup_merchant_code') ?? null,
     memberAccessMode:
       map.get('member_access_mode') === 'store' ? 'store'
       : map.get('member_access_mode') === 'selective' ? 'selective'

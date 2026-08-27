@@ -116,13 +116,14 @@ export interface SiteConfig {
    *                 minshop mints a BOLT11 invoice and renders its own /pay page.
    * - 'opennode'  — hosted Lightning checkout (OpenNode; custodial processor).
    * - 'paypal'    — hosted PayPal Checkout (Orders API v2); shipping collected in-app.
+   * - 'sumup'     — hosted card checkout (SumUp); shipping collected in-app.
    * Overridable per-environment via the PAYMENT_PROVIDER var (wrangler.jsonc).
-   * NOTE: the Lightning / PayPal / OpenNode flows are total-of-line-items only —
+   * NOTE: the Lightning / PayPal / OpenNode / SumUp flows are total-of-line-items only —
    * shipping address is collected in-app; Stripe Tax and promo codes are
    * Stripe-Checkout features and are skipped on those rails.
    */
   payments: {
-    provider: 'stripe' | 'lightning' | 'opennode' | 'paypal';
+    provider: 'stripe' | 'lightning' | 'opennode' | 'paypal' | 'sumup';
     lightning: {
       /** Which self-hosted node mints invoices when provider is 'lightning'. */
       backend: 'phoenixd' | 'lnbits';
@@ -240,7 +241,7 @@ function defaultConfig(): SiteConfig {
     payments: {
       // Build-time defaults; Admin → Settings → Payments overlays the rail + node
       // choice at runtime (payment_provider / lightning_backend in D1).
-      provider: 'stripe', // 'stripe' (cards) | 'lightning' | 'opennode' | 'paypal'
+      provider: 'stripe', // 'stripe' | 'sumup' | 'lightning' | 'opennode' | 'paypal'
       lightning: {
         backend: 'phoenixd', // 'phoenixd' | 'lnbits'
         invoiceExpiryMinutes: 15,
