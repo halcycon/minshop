@@ -4,14 +4,20 @@ Ideas worth revisiting. Not commitments — notes so we don’t re-derive the sa
 
 ## Shipping label providers
 
-**Status:** `LabelProvider` port extracted (Shippo adapter); carrier adapters next.  
-**Upstream:** [ddyy/minshop#32](https://github.com/ddyy/minshop/pull/32) (port + Shippo only).
+**Status:** `LabelProvider` port extracted; Shippo + Transglobal Express adapters.  
+**Upstream:** [ddyy/minshop#32](https://github.com/ddyy/minshop/pull/32) (port + Shippo only — TGE is members-store first).
 
 Checkout stays on merchant zone rates. Labels are bought from the admin order page after payment via `LabelProvider` (`fetchRates` / `getRates` / `purchase` / `findTransactionForRate`). `labelStore` is already provider-agnostic.
 
-### Next: Transglobal Express (TGE)
+### Transglobal Express (TGE) — in this fork
 
-Implement `createTgeLabelProvider` against TGE’s shipping API (UK-focused), wire a vault secret + Settings card, and select it from `getLabelProvider()` when configured. Same domestic-first customs caveat as Shippo until we collect a declaration.
+- Adapter: `src/features/shipping/tge.ts` (GetQuote + BookShipment V2).
+- Vault: `tge_api_key`, `tge_api_password`; setting `tge_environment` = `live`|`staging`.
+- Preference: `label_provider` = `shippo`|`tge` when both are configured.
+- Ship-from email + phone required on the label form; consignment value = order total.
+- Quotes embed rates in `shipment_id` (TGE has no re-list-by-quote endpoint).
+- Reconcile: no TGE order-lookup API — merchant checks the dashboard / force-discard.
+- Domestic only until customs fields are collected. Service price = GBP gross **without** collection.
 
 ### Later: Royal Mail Click & Drop (not OBA-as-primary)
 
