@@ -25,10 +25,11 @@ Checkout stays on merchant zone rates. Labels are bought from the admin order pa
 **Upstream draft:** [ddyy/minshop#34](https://github.com/ddyy/minshop/pull/34) (independent of LabelProvider / TGE).
 
 - Adapter: `src/features/shipping/clickDrop.ts` — `POST /api/v1/orders` with Bearer integration key.
+- Sync: `clickDropSync.ts` polls `GET /orders/{id}` (cron + Admin “Sync status”). **No webhook** for custom API keys.
 - Vault: `royal_mail_click_drop_api_key`.
 - Schema: `orders.click_drop_order_id` / `click_drop_pushed_at` (migration `0043`).
-- Admin order card: **Push to Click & Drop** → then **Open in Click & Drop** (`https://business.parcel.royalmail.com/orders/{id}`).
-- Does **not** fulfill the minshop order or purchase a label PDF (OBA-only API). Merchant prints in C&D, then can record tracking manually.
+- Admin order card: **Push to Click & Drop** → **Open in Click & Drop** → auto/manual sync fulfills with `royal_mail` + tracking when C&D shows printed/shipped.
+- Does **not** purchase a label PDF in-admin (OBA-only API).
 
 References: [OpenAPI](https://api.parcel.royalmail.com/doc/v1/click-and-drop-api-v1.yaml), [API portal](https://api.parcel.royalmail.com/).
 
