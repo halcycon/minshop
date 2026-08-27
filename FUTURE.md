@@ -5,7 +5,7 @@ Ideas worth revisiting. Not commitments — notes so we don’t re-derive the sa
 ## Shipping label providers
 
 **Status:** `LabelProvider` port extracted; Shippo + Transglobal Express adapters.  
-**Upstream:** [ddyy/minshop#32](https://github.com/ddyy/minshop/pull/32) (port + Shippo only — TGE is members-store first).
+**Upstream:** [ddyy/minshop#32](https://github.com/ddyy/minshop/pull/32) (port + Shippo); TGE draft [ddyy/minshop#33](https://github.com/ddyy/minshop/pull/33) (blocked on #32).
 
 Checkout stays on merchant zone rates. Labels are bought from the admin order page after payment via `LabelProvider` (`fetchRates` / `getRates` / `purchase` / `findTransactionForRate`). `labelStore` is already provider-agnostic.
 
