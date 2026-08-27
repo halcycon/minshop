@@ -435,6 +435,9 @@ export class StoreMcp extends McpAgent<Env, Record<string, never>, SessionProps>
           // until a weight-priced rate exists.
           weight_grams: null,
           requires_shipping: 1,
+          hs_code: null,
+          country_of_origin: null,
+          customs_description: null,
           members_only: 0,
         };
         const rowId = await createProduct(db, input);
@@ -476,6 +479,9 @@ export class StoreMcp extends McpAgent<Env, Record<string, never>, SessionProps>
           // column, so omitting these would silently clear them.
           weight_grams: cur.weight_grams,
           requires_shipping: cur.requires_shipping,
+          hs_code: cur.hs_code,
+          country_of_origin: cur.country_of_origin,
+          customs_description: cur.customs_description,
           members_only: cur.members_only,
         };
         await updateProduct(db, cur.id, input);

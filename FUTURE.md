@@ -17,7 +17,8 @@ Checkout stays on merchant zone rates. Labels are bought from the admin order pa
 - Ship-from email + phone required on the label form; consignment value = order total.
 - Quotes embed rates in `shipment_id` (TGE has no re-list-by-quote endpoint).
 - Reconcile: no TGE order-lookup API — merchant checks the dashboard / force-discard.
-- Domestic only until customs fields are collected. Service price = GBP gross **without** collection.
+- Service price = GBP gross **without** collection.
+- **Customs / international:** product `hs_code` + `country_of_origin` (+ optional description); settings `customs_eori` / `customs_vat`; `customs.ts` builds the declaration when ship-from ≠ ship-to. TGE sends `CommodityDetails` on GetQuote; Shippo creates a customs declaration then attaches it to the shipment.
 
 ### Royal Mail Click & Drop (not OBA-as-primary)
 

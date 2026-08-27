@@ -31,6 +31,8 @@ const order = (overrides: Partial<Order> = {}): Order =>
     label_url: null,
     delivery_method: null,
     ship_address: null,
+    click_drop_order_id: null,
+    click_drop_pushed_at: null,
     created_at: '2026-07-28 00:00:00',
     ...overrides,
   });
