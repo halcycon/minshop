@@ -12,12 +12,11 @@
   //     (create the index first: wrangler vectorize create <name>-products
   //     --dimensions=768 --metric=cosine),
   //     then flip it on in Admin → Settings → Search. Until then: keyword (FTS5).
-  //   • Image optimize-on-upload — add "images": { "binding": "IMAGES" }, set
-  //     images.optimizeOnUpload in src/store.config.ts, and redeploy. Without the
-  //     binding, uploads are stored as-is in R2.
-  //   • Cloudflare-native email — add  "send_email": [{ "name": "EMAIL" }]  (Workers
-  //     PAID plan + onboarded sender domain). Resend (HTTP) works on the free plan
-  //     and is configured entirely in Admin → Settings → Email.
+  //   • Image optimize-on-upload — `images.IMAGES` is declared below; enable in
+  //     Admin → Settings after deploy. Without the binding, uploads stay as-is.
+  //   • Cloudflare-native email — `send_email` EMAIL binding is declared below
+  //     (Workers PAID plan + onboarded sender domain). Resend (HTTP) still works
+  //     on the free plan via Admin → Settings → Email.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "__NAME__",
   "main": "./src/worker.ts",
@@ -62,6 +61,14 @@
     // Private deliverables: never enable r2.dev or attach a custom domain.
     { "binding": "FILES", "bucket_name": "__FILES_BUCKET__" }
   ],
+  // Optional paid/integrations — present so Admin can enable them after setup.
+  // Image optimize-on-upload (Transformations quota). Safe on free plan; unused
+  // until Admin → Optimize images on upload is toggled.
+  "images": { "binding": "IMAGES" },
+  // Cloudflare Email Sending (Workers Paid + onboarded sender domain). Without
+  // this block, Admin greys out the Cloudflare provider even if you added a
+  // binding only in the dashboard — the next `redeploy:cf` would wipe it.
+  "send_email": [{ "name": "EMAIL" }],
   "vars": {
     "STORE_NAME": "My Shop",
     "TIME_ZONE": "UTC"
