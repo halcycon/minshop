@@ -22,7 +22,7 @@ Checkout stays on merchant zone rates. Labels are bought from the admin order pa
 ### Royal Mail Click & Drop (not OBA-as-primary)
 
 **Status:** implemented in this fork — push + dashboard deep-link (not in-admin PDF).  
-**Upstream draft:** to follow (independent of LabelProvider / TGE).
+**Upstream draft:** [ddyy/minshop#34](https://github.com/ddyy/minshop/pull/34) (independent of LabelProvider / TGE).
 
 - Adapter: `src/features/shipping/clickDrop.ts` — `POST /api/v1/orders` with Bearer integration key.
 - Vault: `royal_mail_click_drop_api_key`.
