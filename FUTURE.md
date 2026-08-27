@@ -19,18 +19,18 @@ Checkout stays on merchant zone rates. Labels are bought from the admin order pa
 - Reconcile: no TGE order-lookup API — merchant checks the dashboard / force-discard.
 - Domestic only until customs fields are collected. Service price = GBP gross **without** collection.
 
-### Later: Royal Mail Click & Drop (not OBA-as-primary)
+### Royal Mail Click & Drop (not OBA-as-primary)
 
-Preference: integrate via **Click & Drop API** rather than a classic Online Business Account (OBA) shipping contract.
+**Status:** implemented in this fork — push + dashboard deep-link (not in-admin PDF).  
+**Upstream draft:** to follow (independent of LabelProvider / TGE).
 
-**Honest constraint:** Click & Drop’s OpenAPI marks **programmatic postage-label PDF generation as OBA-only** (`GET /orders/{id}/label` → 403 for non-OBA). Non-OBA accounts can still:
+- Adapter: `src/features/shipping/clickDrop.ts` — `POST /api/v1/orders` with Bearer integration key.
+- Vault: `royal_mail_click_drop_api_key`.
+- Schema: `orders.click_drop_order_id` / `click_drop_pushed_at` (migration `0043`).
+- Admin order card: **Push to Click & Drop** → then **Open in Click & Drop** (`https://business.parcel.royalmail.com/orders/{id}`).
+- Does **not** fulfill the minshop order or purchase a label PDF (OBA-only API). Merchant prints in C&D, then can record tracking manually.
 
-- Create / list / update orders via the API (push fulfilled minshop orders into C&D).
-- Print labels from the Click & Drop dashboard.
-
-So a non-OBA adapter is realistically “create C&D order + deep-link / instruct merchant to print”, not full in-admin PDF purchase like Shippo — unless the merchant links an OBA (then label GET works). Document that trade-off in Settings UI if we ship it.
-
-References: [Click & Drop API help](https://help.parcel.royalmail.com/hc/en-gb/articles/360011462338-Integrating-with-the-Click-Drop-API), [OpenAPI](https://api.parcel.royalmail.com/doc/v1/click-and-drop-api-v1.yaml).
+References: [OpenAPI](https://api.parcel.royalmail.com/doc/v1/click-and-drop-api-v1.yaml), [API portal](https://api.parcel.royalmail.com/).
 
 ### Out of scope for now
 
