@@ -71,6 +71,18 @@ After deploy:
 | **Worker secrets** | Keep `SECRETS_KEK` and `AUTH_SECRET`; `MEMBER_SESSION_SECRET` and env `PAYPAL_*` are unused — move PayPal into the admin vault |
 | **Member cookies** | Members sign in once more (sessions use `AUTH_SECRET`) |
 
+### Per-instance metadata (multi-store)
+
+`npm run provision:cf -- <slug>` writes **`.instances/<slug>.env`** (gitignored) with
+Worker/D1/R2 ids and the build-time theme. That file is how this machine knows
+how to talk to that Cloudflare instance — it is not a backup of Admin settings
+(those live in that store’s D1).
+
+```bash
+# Push current git code to an already-provisioned store:
+npm run redeploy:cf -- merlin-members-store
+```
+
 Cutover checklist after pushing this rebase:
 
 1. Deploy (Git push → Workers Builds, or `npm run deploy`).

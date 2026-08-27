@@ -40,11 +40,13 @@ trap restore EXIT
 # Read-only — a broken theme.config.json used to surface only after the
 # database and bucket already existed on the account.
 echo "▸ [0/5] Validating theme selection…"
-node --input-type=module -e "
+THEME="$(node --input-type=module -e "
   import { resolveTheme } from './scripts/themes.mjs';
   const s = resolveTheme();
-  console.log('    theme: ' + s.id + ' (from ' + s.source + ')');
-"
+  console.error('    theme: ' + s.id + ' (from ' + s.source + ')');
+  process.stdout.write(s.id);
+")"
+[[ -n "$THEME" ]] || { echo "✗ could not resolve theme" >&2; exit 1; }
 
 echo "▸ [1/5] Creating D1 database '$DB_NAME'…"
 DB_OUT="$($W d1 create "$DB_NAME")"
@@ -85,12 +87,22 @@ openssl rand -base64 32 | $W secret put AUTH_SECRET
 # they're stored AES-GCM-encrypted in D1 — no further `wrangler secret put` needed.
 openssl rand -base64 32 | $W secret put SECRETS_KEK
 
-# Record what was created so destroy-cf.sh can find it.
-{ echo "SLUG=$SLUG"; echo "DB_NAME=$DB_NAME"; echo "DB_ID=$DB_ID"; echo "BUCKET=$BUCKET"; echo "FILES_BUCKET=$FILES_BUCKET"; } > "$META"
+# Record what was created so destroy-cf.sh / redeploy-cf.sh can find it.
+{
+  echo "SLUG=$SLUG"
+  echo "DB_NAME=$DB_NAME"
+  echo "DB_ID=$DB_ID"
+  echo "BUCKET=$BUCKET"
+  echo "FILES_BUCKET=$FILES_BUCKET"
+  echo "THEME=$THEME"
+} > "$META"
 
 cat <<EOF
 
 ✓ Instance '$SLUG' deployed.  (metadata: $META)
+
+  Redeploy later:  npm run redeploy:cf -- $SLUG
+  Tear it all down: scripts/destroy-cf.sh $SLUG
 
   Payment keys: paste them in the dashboard (Settings → Payment keys) — they're
   stored encrypted in D1 under the SECRETS_KEK just set. Or set them as Worker
@@ -103,5 +115,4 @@ cat <<EOF
   with Cloudflare Access on a public deploy.
 
   Then open the store and finish onboarding at /admin/setup.
-  Tear it all down with:  scripts/destroy-cf.sh $SLUG
 EOF
